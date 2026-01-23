@@ -1,0 +1,11 @@
+REM Commands require elevated privileges
+
+REM Delete the RDP machine certificate
+del "C:\ProgramData\Microsoft\Crypto\RSA\MachineKeys\*" /q
+
+REM Reset Terminal Services Client keys
+reg delete "HKLM\SOFTWARE\Microsoft\Terminal Server Client" /f
+reg delete "HKCU\Software\Microsoft\Terminal Server Client" /f
+
+REM Reset the RDP licensing GUID
+reg delete "HKLM\SOFTWARE\Microsoft\MSLicensing" /f
